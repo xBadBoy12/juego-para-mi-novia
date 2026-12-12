@@ -1,0 +1,1716 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enoc y Valeria ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #17152c;
+  color: white;
+  font-family: monospace;
+  text-align: center;
+}
+header { padding: 14px; }
+h1 { color: #ffb4d5; }
+#scene {
+  width: min(95vw, 800px);
+  margin: auto;
+  position: relative;
+}
+canvas {
+  width: 100%;
+  display: block;
+  border: 4px solid #fff0fa;
+  border-radius: 8px;
+  image-rendering: pixelated;
+  background: #f5a6c7;
+}
+#message {
+  min-height: 75px;
+  max-width: 800px;
+  margin: 12px auto;
+  padding: 15px;
+  background: #302448;
+  border: 2px solid #ffb4d5;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 15px;
+}
+button {
+  background: #ffb4d5;
+  color: #351c3d;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:active { transform: scale(.94); }
+#next { display: none; margin: 15px auto; }
+small { color: #f8cce0; }
+
+@keyframes latido {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+
+@keyframes entradaRecuerdo {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes sobreEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes abrirSobre {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(180deg);
+  }
+}
+
+.sobre {
+  font-size: 90px;
+  animation: sobreEntrada 1.2s ease;
+}
+
+.carta {
+  background: #fff0f5;
+  color: #59354d;
+  padding: 18px;
+  border-radius: 12px;
+  border: 3px solid #ffb4d5;
+  text-align: left;
+  line-height: 1.8;
+  animation: aparecer 1.5s ease;
+}
+
+@keyframes estrella {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* Aparición suave de recuerdos */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes estrella {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(180deg);
+  }
+}
+
+.estrellaRomantica {
+  position: absolute;
+  color: #ffe68a;
+  font-size: 22px;
+  pointer-events: none;
+  animation: estrella 2s ease-in-out infinite;
+}
+/* Lluvia de corazones */
+@keyframes corazonFlotante {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) scale(1.3);
+  }
+}
+
+.corazonRomantico {
+  position: absolute;
+  color: #ff6b9d;
+  font-size: 20px;
+  pointer-events: none;
+  animation: corazonFlotante 4s ease-in-out infinite;
+}
+@keyframes chispa {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0);
+    opacity: 0;
+  }
+}
+
+.festejo {
+  font-size: 35px;
+  animation: latido 1s infinite;
+  display: inline-block;
+}
+
+.botonInicio {
+  background: linear-gradient(135deg, #ff4f9a, #b83280);
+  color: white;
+  border: 3px solid #ffc1df;
+  border-radius: 18px;
+  padding: 14px 45px;
+  font-size: 23px;
+  font-weight: bold;
+  font-family: monospace;
+  cursor: pointer;
+  box-shadow: 0 0 18px #ff4f9a;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: latido 1.5s infinite;
+}
+
+.botonInicio:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px #ff80bd;
+}
+.transicionRecuerdo {
+  animation: aparecer 1s ease both;
+}
+/* Animación especial del cumpleaños */
+.floresCumple {
+  font-size: 48px;
+  display: inline-block;
+  animation: floresAparecen 1.8s ease-in-out infinite alternate;
+}
+
+.textoCumple {
+  animation: textoCumple 1.5s ease both;
+}
+
+@keyframes floresAparecen {
+  from {
+    transform: translateY(8px) scale(0.9);
+    filter: drop-shadow(0 0 2px pink);
+  }
+  to {
+    transform: translateY(-8px) scale(1.12);
+    filter: drop-shadow(0 0 12px hotpink);
+  }
+}
+
+@keyframes textoCumple {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes caer {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>❤️ ENOC Y VALERIA ❤️</h1>
+  <small>Una aventura hecha con amor</small>
+</header>
+
+<div id="scene">
+
+<div id="hud" style="font-size:18px;color:#ff9acb;padding:8px;">
+  💗 Corazones encontrados:
+  <span id="contador">0</span>/3
+</div>
+
+<canvas id="game" width="640" height="360"></canvas>
+</div>
+
+
+<div id="message">
+  <div style="animation:aparecer 1.5s ease;">
+    <h2 style="color:#ffb4d5;font-size:25px;">
+      ENOC Y VALERIA ❤️
+    </h2>
+    <div style="font-size:55px;animation:latido 1s infinite;">
+      💗
+    </div>
+    <p>Una historia, dos corazones y miles de recuerdos.</p>
+    <button class="botonInicio" onclick="iniciarJuego()">
+      ▶ JUGAR
+    </button>
+  </div>
+</div>
+<div id="capitulos" style="display:none; padding:15px;">
+  <h2 style="color:#ffadd2;">Nuestra historia ❤️</h2>
+  <p>Elige un recuerdo para revivirlo.</p>
+
+  <button onclick="capitulo(1)">🌸 1. Un cumpleaños especial</button>
+  <button onclick="capitulo(2)">🚋 2. Un encuentro inesperado</button>
+  <button onclick="capitulo(3)">☕ 3. Una visita especial</button>
+  <button onclick="capitulo(4)">❤️ 4. Nuestro primer beso</button>
+  <button onclick="capitulo(5)">🌙 5. El comienzo de nosotros</button>
+  <button onclick="capitulo(6)">💌 6. Una carta para ti</button>
+</div>
+<div style="margin:15px;">
+  <button id="musica">🎵 Encender música</button>
+</div>
+<div class="controls" id="controls" style="display:none;">
+  <button id="left">⬅️</button>
+  <button id="up">⬆️</button>
+  <button id="down">⬇️</button>
+  <button id="right">➡️</button>
+</div>
+
+<button id="next" onclick="finish()">Continuar 💌</button>
+<button id="volverMenu"
+  onclick="mostrarCapitulos()"
+  style="display:none; margin:15px auto;">
+  🏠 Volver a nuestros recuerdos
+</button>
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const player = { x: 65, y: 275, size: 24, speed: 3 };
+const keys = {};
+let collected = 0;
+const mensajesCorazones = [
+  "Eres mi casualidad más bonita. ❤️",
+  "Contigo, hasta los días normales son especiales. 🌸",
+  "Mi corazón siempre te elige, Valeria. 💗"
+];
+
+let particulas = [];
+let mensajeCorazon = "";
+let tiempoMensaje = 0;
+let finished = true;
+let animacionEncuentro = false;
+let trolleyActivo = false;
+let desplazamientoPaisaje = 0;
+const hearts = [
+  {x: 210, y: 270, found: false},
+  {x: 390, y: 180, found: false},
+  {x: 550, y: 275, found: false}
+];
+
+function rect(x,y,w,h,color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x,y,w,h);
+}
+
+
+function dibujarPersonaje(x, y, camisa, cabello, animado = false, tipo = "enoc") {
+  const paso = animado ? Math.floor(Date.now() / 150) % 2 : 0;
+
+  // Cabello
+  rect(x + 5, y, 18, 7, cabello);
+  rect(x + 2, y + 5, 24, 5, cabello);
+
+  if (tipo === "valeria") {
+    // Cabello largo
+    rect(x + 1, y + 8, 6, 27, cabello);
+    rect(x + 22, y + 8, 6, 27, cabello);
+  } else {
+    rect(x + 2, y + 8, 5, 10, cabello);
+    rect(x + 22, y + 8, 5, 8, cabello);
+  }
+
+  // Cara
+  rect(x + 3, y + 10, 22, 15, "#e8b18d");
+
+  // Ojos
+  rect(x + 8, y + 15, 3, 3, "#30213a");
+  rect(x + 18, y + 15, 3, 3, "#30213a");
+
+  // Mejillas
+  rect(x + 5, y + 19, 4, 2, "#e98c9c");
+  rect(x + 20, y + 19, 4, 2, "#e98c9c");
+
+  // Sonrisa
+  rect(x + 12, y + 21, 6, 2, "#a94f62");
+
+  // Cuello
+  rect(x + 10, y + 25, 9, 4, "#e8b18d");
+
+  if (tipo === "valeria") {
+    // Vestido rosa
+    rect(x + 5, y + 28, 19, 17, camisa);
+    rect(x + 3, y + 42, 23, 5, camisa);
+  } else {
+    // Camisa de Enoc
+    rect(x + 5, y + 28, 19, 17, camisa);
+  }
+
+  // Brazos
+  rect(x + 1, y + 29, 5, 13, camisa);
+  rect(x + 23, y + 29, 5, 13, camisa);
+  rect(x + 1, y + 40, 5, 4, "#e8b18d");
+  rect(x + 23, y + 40, 5, 4, "#e8b18d");
+
+  // Piernas
+  rect(x + 7, y + 45, 7, 10 + paso * 2, "#303b58");
+  rect(x + 16, y + 45, 7, 10 + (1 - paso) * 2, "#303b58");
+
+  // Zapatos
+  rect(x + 5, y + 54 + paso * 2, 10, 4, "#292238");
+  rect(x + 15, y + 54 + (1 - paso) * 2, 10, 4, "#292238");
+}
+
+
+function draw() {
+  // Cielo
+  rect(0,0,640,360,"#f8a6c5");
+  rect(0,0,640,170,"#e98db9");
+
+  // Sol
+  rect(480,45,65,65,"#ffe59a");
+  rect(490,35,45,85,"#ffe59a");
+
+  // Nubes
+  rect(70,65,75,15,"#ffe6f0");
+  rect(90,50,35,15,"#ffe6f0");
+  rect(290,90,80,15,"#ffe6f0");
+
+  // Montañas
+  rect(0,155,640,35,"#b77ab0");
+  rect(30,130,100,45,"#b77ab0");
+  rect(450,125,120,50,"#b77ab0");
+
+  // Suelo
+  rect(0,190,640,170,"#5baf83");
+  rect(0,245,640,65,"#d9b48b");
+  rect(0,245,640,8,"#f2d0a5");
+  rect(0,302,640,8,"#f2d0a5");
+
+  // Flores
+  for(let i=0;i<12;i++){
+    let x=20+i*53;
+    rect(x,220,5,10,"#237b54");
+    rect(x-4,216,13,6,"#fff1ef");
+    rect(x,214,5,5,"#ffda65");
+  }
+
+  // Árboles
+  for(let x of [35,590]){
+    rect(x,170,15,75,"#795139");
+    rect(x-18,145,50,35,"#368b60");
+    rect(x-8,125,30,30,"#368b60");
+  }
+
+  // Corazones
+  hearts.forEach(h=>{
+    if(!h.found){
+      ctx.font="28px Arial";
+      ctx.fillText("❤️",h.x,h.y);
+    }
+  });
+
+ // Enoc ❤️
+const caminando =
+  keys.ArrowLeft || keys.ArrowRight ||
+  keys.ArrowUp || keys.ArrowDown ||
+  keys.a || keys.d || keys.w || keys.s;
+
+dibujarPersonaje(
+  player.x,
+  player.y,
+  "#3568a0",
+  "#3b253e",
+  caminando
+);
+
+// Valeria 💗
+dibujarPersonaje(
+  575,
+  250,
+  "#e85b9b",
+  "#63344d",
+  false,
+"valeria"
+);
+ 
+  ctx.font="12px monospace";
+  ctx.fillStyle="white";
+  ctx.fillText("VALERIA",565,245);
+
+  ctx.fillStyle="white";
+  ctx.font="15px monospace";
+  ctx.fillText("❤️ "+collected+"/3",15,25);
+}
+
+
+function iniciarJuego() {
+  finished = false;
+  collected = 0;
+
+  player.x = 65;
+  player.y = 275;
+
+  hearts.forEach(h => h.found = false);
+
+  document.getElementById("contador").textContent = "0";
+  document.getElementById("message").innerHTML = `
+    <h2>¡Nuestra aventura comienza! ❤️</h2>
+    <p>Mueve a Enoc y recoge los tres corazones.</p>
+  `;
+
+  document.getElementById("scene").style.display = "block";
+  document.getElementById("message").style.display = "block";
+  document.getElementById("capitulos").style.display = "none";
+
+  const escena = document.getElementById("scene");
+
+  escena.classList.remove("transicionRecuerdo");
+  void escena.offsetWidth;
+  escena.classList.add("transicionRecuerdo");
+  document.getElementById("controls").style.display = "flex";
+  document.getElementById("volverMenu").style.display = "none";
+  document.getElementById("next").style.display = "none";
+
+  draw();
+  requestAnimationFrame(update);
+}
+
+function crearParticulas(x, y) {
+  for (let i = 0; i < 14; i++) {
+    particulas.push({
+      x: x,
+      y: y,
+      vx: (Math.random() - 0.5) * 5,
+      vy: (Math.random() - 0.5) * 5,
+      vida: 35
+    });
+  }
+}
+
+function dibujarEfectos() { 
+  particulas = particulas.filter(p => p.vida > 0);
+
+  particulas.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vida--;
+
+    ctx.globalAlpha = p.vida / 35;
+    ctx.fillStyle = "#ff80bd";
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+
+  if (tiempoMensaje > 0) {
+    ctx.fillStyle = "#ffadd2";
+    ctx.font = "bold 17px monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(mensajeCorazon, canvas.width / 2, 35);
+    tiempoMensaje--;
+  }
+}
+
+function update() {
+  if (finished) return;
+
+  if (keys.ArrowLeft || keys.a) player.x -= player.speed;
+  if (keys.ArrowRight || keys.d) player.x += player.speed;
+  if (keys.ArrowUp || keys.w) player.y -= player.speed;
+  if (keys.ArrowDown || keys.s) player.y += player.speed;
+
+  player.x = Math.max(0, Math.min(610, player.x));
+  player.y = Math.max(170, Math.min(300, player.y));
+
+  hearts.forEach(h => {
+    if (!h.found &&
+        Math.abs(player.x - h.x) < 28 &&
+        Math.abs(player.y - h.y) < 30) {
+
+      h.found = true;
+      collected++;
+
+      crearParticulas(h.x, h.y);
+      mensajeCorazon = mensajesCorazones[collected - 1];
+      tiempoMensaje = 120;
+
+      document.getElementById("contador").textContent = collected;
+    }
+  });
+
+  draw();
+  dibujarEfectos();
+
+  if (collected === 3) {
+    finished = true;
+
+    document.getElementById("controls").style.display = "none";
+    document.getElementById("message").innerHTML = `
+      <h2>¡Lo lograste, Enoc! ❤️</h2>
+      <p>Has reunido los tres corazones.</p>
+      <p>Ahora puedes revivir los momentos más bonitos de nuestra historia. 💗</p>
+    `;
+
+    const boton = document.getElementById("next");
+    boton.textContent = "Ver nuestros recuerdos ❤️";
+    boton.onclick = mostrarCapitulos;
+    boton.style.display = "block";
+
+    return;
+  }
+
+  requestAnimationFrame(update);
+}
+
+
+
+
+
+
+
+
+function mostrarCapitulos() {
+  finished = true;
+  trolleyActivo = false;
+  animacionEncuentro = false;
+
+  document.getElementById("message").style.display = "none";
+  document.getElementById("scene").style.display = "none";
+  document.getElementById("controls").style.display = "none";
+  document.getElementById("next").style.display = "none";
+  document.getElementById("volverMenu").style.display = "none";
+
+  document.getElementById("capitulos").style.display = "block";
+const escena = document.getElementById("scene");
+
+escena.querySelectorAll(".estrellaRomantica, .corazonRomantico")
+  .forEach(e => e.remove());
+  }
+
+function capitulo(numero) {
+  finished = true;
+  trolleyActivo = false;
+  animacionEncuentro = false;
+
+  document.getElementById("capitulos").style.display = "none";
+  document.getElementById("scene").style.display = "block";
+  const escena = document.getElementById("scene");
+
+escena.classList.remove("transicionRecuerdo");
+
+// Reiniciar animación
+void escena.offsetWidth;
+
+escena.classList.add("transicionRecuerdo");
+crearEstrellas();
+crearCorazonesRomanticos();
+  document.getElementById("message").style.display = "block";
+  document.getElementById("game").style.display = "block";
+  document.getElementById("volverMenu").style.display = "block";
+  document.getElementById("next").style.display = "none";
+
+  if (numero === 1) respuesta();
+  if (numero === 2) escenaTrolley();
+  if (numero === 3) encuentroValeria();
+  if (numero === 4) primerBesoTrolley();
+  if (numero === 5) nuevoCapitulo();
+  if (numero === 6) cartaFinal();
+}
+
+document.getElementById("next").style.display = "none";
+function crearEstrellas() {
+  const escena = document.getElementById("scene");
+
+  escena.querySelectorAll(".estrellaRomantica").forEach(e => e.remove());
+
+  escena.style.position = "relative";
+
+  for (let i = 0; i < 12; i++) {
+    const estrella = document.createElement("span");
+
+    estrella.className = "estrellaRomantica";
+    estrella.textContent = "✦";
+
+    estrella.style.left = Math.random() * 90 + "%";
+    estrella.style.top = Math.random() * 85 + "%";
+    estrella.style.animationDelay = Math.random() * 2 + "s";
+
+    escena.appendChild(estrella);
+  }
+}
+function crearCorazonesRomanticos() {
+  const escena = document.getElementById("scene");
+
+  escena.querySelectorAll(".corazonRomantico").forEach(e => e.remove());
+
+  for (let i = 0; i < 8; i++) {
+    const corazon = document.createElement("span");
+
+    corazon.className = "corazonRomantico";
+    corazon.textContent = "❤";
+
+    corazon.style.left = Math.random() * 90 + "%";
+    corazon.style.top = (50 + Math.random() * 45) + "%";
+    corazon.style.animationDelay = Math.random() * 4 + "s";
+
+    escena.appendChild(corazon);
+  }
+}
+// Música romántica 🎹❤️
+let audio;
+let musicaActiva = false;
+let temporizador;
+let notaActual = 0;
+
+const melodia = [
+  [261.63, 329.63, 392.00],
+  [293.66, 349.23, 440.00],
+  [329.63, 392.00, 493.88],
+  [261.63, 329.63, 392.00],
+  [220.00, 261.63, 329.63],
+  [246.94, 293.66, 369.99],
+  [261.63, 329.63, 392.00],
+  [196.00, 246.94, 293.66]
+];
+
+function tocarNota() {
+  if (!musicaActiva) return;
+
+  const acorde = melodia[notaActual];
+
+  acorde.forEach((frecuencia, indice) => {
+    const oscilador = audio.createOscillator();
+    const volumen = audio.createGain();
+
+    oscilador.type = "sine";
+    oscilador.frequency.value = frecuencia;
+
+    const inicio = audio.currentTime + indice * 0.08;
+
+    volumen.gain.setValueAtTime(0.0001, inicio);
+    volumen.gain.exponentialRampToValueAtTime(0.045, inicio + 0.12);
+    volumen.gain.exponentialRampToValueAtTime(0.0001, inicio + 1.1);
+
+    oscilador.connect(volumen);
+    volumen.connect(audio.destination);
+
+    oscilador.start(inicio);
+    oscilador.stop(inicio + 1.2);
+  });
+
+  notaActual = (notaActual + 1) % melodia.length;
+}
+
+document.getElementById("musica").addEventListener("click", async () => {
+  if (!audio) {
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if (audio.state === "suspended") {
+    await audio.resume();
+  }
+
+  musicaActiva = !musicaActiva;
+
+  if (musicaActiva) {
+    tocarNota();
+    temporizador = setInterval(tocarNota, 1200);
+    document.getElementById("musica").textContent = "🔇 Apagar música";
+  } else {
+    clearInterval(temporizador);
+    document.getElementById("musica").textContent = "🎵 Encender música";
+  }
+});
+
+function finish() {
+  finished = true;
+
+  // Escena del encuentro
+  ctx.fillStyle = "#f7a6c8";
+  ctx.fillRect(0,0,640,360);
+
+  // Jardín
+  ctx.fillStyle = "#55a875";
+  ctx.fillRect(0,190,640,170);
+
+  // Camino
+  ctx.fillStyle = "#e8c29e";
+  ctx.fillRect(0,270,640,55);
+
+  // Flores
+  for(let x=40; x<640; x+=55){
+    ctx.fillStyle="#fff0f5";
+    ctx.fillRect(x,220,10,10);
+    ctx.fillStyle="#ffdc70";
+    ctx.fillRect(x+3,223,5,5);
+  }
+
+ 
+  
+  // Enoc llega hasta Valeria ❤️
+  dibujarPersonaje(
+    275, 190,
+    "#3568a0",
+    "#3b253e",
+    false,
+    "enoc"
+  );
+
+  // Valeria lo recibe 💗
+  dibujarPersonaje(
+    340, 190,
+    "#e85b9b",
+    "#63344d",
+    false,
+    "valeria"
+  );
+
+  // Corazones flotando entre Enoc y Valeria 💗
+  const movimiento = Math.sin(Date.now() / 300) * 7;
+
+  ctx.font = "30px Arial";
+  ctx.fillText("💕", 290, 165 + movimiento);
+  ctx.fillText("❤️", 325, 145 - movimiento);
+  ctx.fillText("💗", 360, 165 + movimiento);
+
+  // Animación de los corazones 💗
+  function animarEncuentro() {
+  if (!animacionEncuentro) return;
+
+  const movimiento = Math.sin(Date.now() / 300) * 7;
+
+  // Restaurar el cielo detrás de los corazones
+  ctx.fillStyle = "#f7a6c8";
+  ctx.fillRect(285, 125, 120, 65);
+
+  ctx.font = "30px Arial";
+  ctx.fillText("💕", 290, 165 + movimiento);
+  ctx.fillText("❤️", 325, 145 - movimiento);
+  ctx.fillText("💗", 360, 165 + movimiento);
+
+  requestAnimationFrame(animarEncuentro);
+}
+
+  animacionEncuentro = true;
+animarEncuentro();
+
+document.getElementById("message").innerHTML =
+  "Después de tantos caminos, tantas vueltas y tantos recuerdos... ❤️ por fin nuestros caminos volvieron a encontrarse. Y esta vez, comenzó algo muy bonito. 💗";
+
+document.getElementById("next").textContent = "Continuar 💗";
+document.getElementById("next").onclick = pregunta;
+document.getElementById("next").style.display = "block";
+}
+
+function pregunta() {
+  animacionEncuentro = false;
+  document.getElementById("message").innerHTML = `
+    <h2>Una pregunta para Valeria 💗</h2>
+    <p>¿Qué hace especial esta aventura?</p>
+
+    <button onclick="respuesta()">
+      El amor que compartimos ❤️
+    </button>
+
+    <button onclick="respuesta()">
+      Los momentos juntos 🌹
+    </button>
+
+    <button onclick="respuesta()">
+      ¡Todo lo anterior! 🥰
+    </button>
+  `;
+
+  document.getElementById("next").style.display = "none";
+}
+
+
+
+function escenaTrolley() {
+  finished = true;
+    trolleyActivo = true;
+  desplazamientoPaisaje = 0;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Interior del trolley
+  ctx.fillStyle = "#263746";
+  ctx.fillRect(0, 0, 640, 360);
+
+  // Techo
+  ctx.fillStyle = "#52616d";
+  ctx.fillRect(0, 0, 640, 45);
+
+  // Ventanas
+  ctx.fillStyle = "#9bd9e8";
+  ctx.fillRect(25, 55, 175, 115);
+  ctx.fillRect(230, 55, 175, 115);
+  ctx.fillRect(435, 55, 175, 115);
+
+  // Paisaje de San Diego
+  ctx.fillStyle = "#d8e9e8";
+  ctx.fillRect(25, 130, 585, 40);
+  ctx.fillStyle = "#e9c47c";
+  ctx.fillRect(25, 145, 585, 25);
+
+  // Edificios al fondo
+  ctx.fillStyle = "#668b9c";
+  ctx.fillRect(45, 95, 25, 35);
+  ctx.fillRect(85, 80, 35, 50);
+  ctx.fillRect(145, 105, 30, 25);
+  ctx.fillRect(260, 100, 35, 30);
+  ctx.fillRect(320, 85, 25, 45);
+  ctx.fillRect(470, 95, 35, 35);
+  ctx.fillRect(535, 80, 30, 50);
+
+  // Marcos de ventanas
+  ctx.fillStyle = "#d3dce1";
+  ctx.fillRect(20, 50, 10, 125);
+  ctx.fillRect(205, 50, 10, 125);
+  ctx.fillRect(225, 50, 10, 125);
+  ctx.fillRect(410, 50, 10, 125);
+  ctx.fillRect(430, 50, 10, 125);
+  ctx.fillRect(610, 50, 10, 125);
+
+  // Piso
+  ctx.fillStyle = "#59616a";
+  ctx.fillRect(0, 180, 640, 180);
+
+  // Pasillo central
+  ctx.fillStyle = "#737d86";
+  ctx.fillRect(210, 180, 220, 180);
+
+  // Asientos enfrentados
+  ctx.fillStyle = "#254f78";
+  ctx.fillRect(55, 190, 150, 35);
+  ctx.fillRect(435, 190, 150, 35);
+  ctx.fillRect(55, 225, 150, 55);
+  ctx.fillRect(435, 225, 150, 55);
+
+  // Detalles de los asientos
+  ctx.fillStyle = "#477ca3";
+  ctx.fillRect(65, 198, 130, 12);
+  ctx.fillRect(445, 198, 130, 12);
+  // Barras metálicas del trolley
+ctx.fillStyle = "#d5dce0";
+
+// Barra superior
+ctx.fillRect(30, 178, 580, 5);
+
+// Soportes verticales
+ctx.fillRect(75, 45, 5, 135);
+ctx.fillRect(320, 45, 5, 135);
+ctx.fillRect(560, 45, 5, 135);
+
+// Agarraderas
+ctx.fillStyle = "#f5c6d8";
+
+for (let x = 95; x <= 545; x += 75) {
+  ctx.fillRect(x, 178, 5, 18);
+  ctx.fillRect(x - 4, 193, 13, 5);
+}
+
+  // Personajes pixel art
+  function personaje(x, y, camisa, cabello) {
+    // Cabello
+    ctx.fillStyle = cabello;
+    ctx.fillRect(x + 8, y, 24, 9);
+    ctx.fillRect(x + 4, y + 7, 8, 12);
+
+    // Cara
+    ctx.fillStyle = "#dca477";
+    ctx.fillRect(x + 9, y + 9, 22, 20);
+
+    // Ojos
+    // Ojos: Enoc mira hacia Valeria y Valeria hacia Enoc
+ctx.fillStyle = "#222222";
+
+if (x < 300) {
+  // Enoc mira hacia la derecha
+  ctx.fillRect(x + 20, y + 16, 3, 3);
+  ctx.fillRect(x + 28, y + 16, 3, 3);
+} else {
+  // Valeria mira hacia la izquierda
+  ctx.fillRect(x + 7, y + 16, 3, 3);
+  ctx.fillRect(x + 15, y + 16, 3, 3);
+}
+
+    // Cuerpo
+    ctx.fillStyle = camisa;
+    ctx.fillRect(x + 5, y + 30, 32, 28);
+
+    // Brazos
+    ctx.fillRect(x, y + 34, 7, 19);
+    ctx.fillRect(x + 35, y + 34, 7, 19);
+
+    // Piernas
+    ctx.fillStyle = "#252b38";
+    ctx.fillRect(x + 9, y + 58, 10, 17);
+    ctx.fillRect(x + 24, y + 58, 10, 17);
+  }
+
+  // Enoc y Valeria frente a frente
+  personaje(125, 205, "#e3a34f", "#35251d");
+  personaje(475, 205, "#d86c9d", "#34202b");
+// Burbujas del primer encuentro 💬
+ctx.fillStyle = "#ffffff";
+ctx.fillRect(75, 155, 125, 30);
+ctx.fillRect(445, 155, 125, 30);
+
+ctx.fillRect(115, 185, 10, 8);
+ctx.fillRect(520, 185, 10, 8);
+
+ctx.fillStyle = "#302448";
+ctx.font = "bold 12px monospace";
+ctx.fillText("¿Valeria?", 105, 175);
+ctx.fillText("¡¿Enoc?!", 475, 175);
+
+  // Señal del trolley
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(235, 15, 170, 25);
+  ctx.fillStyle = "#173c64";
+  ctx.font = "bold 15px monospace";
+  ctx.fillText("SAN DIEGO MTS", 250, 33);
+// Paisaje en movimiento por las ventanas 🚋
+function animarPaisaje() {
+  if (!trolleyActivo) return;
+
+  desplazamientoPaisaje += 1.2;
+
+  ctx.save();
+
+  ctx.beginPath();
+  ctx.rect(30, 55, 580, 115);
+  ctx.clip();
+
+  ctx.fillStyle = "#9bd9e8";
+  ctx.fillRect(30, 55, 580, 115);
+
+  for (let i = 0; i < 20; i++) {
+    let x = (i * 85 - desplazamientoPaisaje) % 680;
+
+    if (x < -40) x += 680;
+
+    let altura = 25 + (i % 4) * 12;
+
+    ctx.fillStyle = i % 2 === 0 ? "#668b9c" : "#829eaa";
+    ctx.fillRect(x, 170 - altura, 35, altura);
+
+    ctx.fillStyle = "#fff0c2";
+    ctx.fillRect(x + 7, 150 - altura, 5, 5);
+    ctx.fillRect(x + 20, 150 - altura, 5, 5);
+  }
+
+  ctx.restore();
+
+  requestAnimationFrame(animarPaisaje);
+}
+
+animarPaisaje();
+  document.getElementById("message").innerHTML = `
+    <h2>Un encuentro inesperado 🚋❤️</h2>
+    <p>Dos personas que se conocían de la escuela volvieron a encontrarse en un trolley de San Diego...</p>
+    <button onclick="dialogoTrolley()">Recordar aquel día 💗</button>
+  `;
+
+  document.getElementById("next").style.display = "none";
+}
+
+function dialogoTrolley() {
+      trolleyActivo = false;
+  document.getElementById("message").innerHTML = `
+    <h2>¿Enoc? ¿Valeria? ❤️</h2>
+    <p>¡Cuánto tiempo sin vernos!</p>
+    <p>Comenzaron a conversar, sin imaginar
+    que aquel encuentro sería el inicio
+    de una bonita historia.</p>
+   <button onclick="primerBesoTrolley()">Recordar nuestro primer beso 💋</button>
+  `;
+}
+
+
+function primerBesoTrolley() {
+  document.getElementById("message").innerHTML = `
+    <div style="font-size:65px; animation:latido 1s infinite;">
+      💗💋❤️
+    </div>
+
+    <h2>Nuestro primer beso 💋</h2>
+
+    <p>Y entre aquella conversación, las miradas
+    y la emoción de volver a encontrarnos...</p>
+
+    <p>Enoc se dejó llevar por el momento
+    y le dio un beso a Valeria dentro del trolley.</p>
+
+    <p>Ella se quedó sorprendida... 🥹</p>
+
+    <h2>Un instante inesperado que nunca olvidaré. ❤️</h2>
+
+    <button onclick="mensajeTrolley()">
+      ¿Y qué pasó después? 💌
+    </button>
+  `;
+
+  document.getElementById("next").style.display = "none";
+}
+
+
+function mensajeTrolley() {
+  document.getElementById("message").innerHTML = `
+    <div style="font-size:50px">🚋❤️💋</div>
+
+    <h2>Y la historia continuó...</h2>
+
+    <p>Después de aquel primer beso dentro del trolley,
+    llegó el momento de bajar y continuar el camino.</p>
+
+    <p>Al llegar a Tijuana, caminaron juntos
+    hasta el lugar donde Valeria pediría su Uber.</p>
+
+    <p>Y antes de despedirse...</p>
+
+    <h2>Volvieron a besarse. 💋</h2>
+
+    <p>Esta vez fue un beso lleno de emoción,
+    de esos momentos que se quedan guardados
+    en el corazón.</p>
+
+    <h2>Y yo quería que ese momento durara mucho más. ❤️</h2>
+
+    <button onclick="siguienteRecuerdo()">
+      Continuar nuestra historia 💕
+    </button>
+  `;
+
+  document.getElementById("next").style.display = "none";
+}
+
+
+
+function siguienteRecuerdo() {
+  document.getElementById("message").innerHTML = `
+    <div style="animation:entradaRecuerdo 1s ease;">
+      <div style="font-size:55px">☕🍰❤️</div>
+
+      <h2>Una pequeña sorpresa</h2>
+
+      <p>Después de salir del trabajo, Enoc
+      decidió pasar a visitar a Valeria.</p>
+
+      <p>Pero antes de llegar, hizo una pequeña parada...</p>
+
+      <h2>Starbucks y una Cake Pop 🍰</h2>
+
+      <p>Quería llevarle algo bonito antes de verla.</p>
+
+      <p>Porque a veces los detalles más sencillos
+      son los que se quedan en el corazón.</p>
+
+      <button onclick="encuentroValeria()">
+        Ir a buscar a Valeria 💗
+      </button>
+    </div>
+  `;
+
+  document.getElementById("next").style.display = "none";
+}
+
+
+function encuentroValeria() {
+
+  // Escena de Starbucks y Cake Pop ☕🍰
+  ctx.fillStyle = "#f6c4d8";
+  ctx.fillRect(0, 0, 640, 360);
+
+  // Enoc llega con el detalle ❤️
+  dibujarPersonaje(
+    125, 175,
+    "#3568a0",
+    "#3b253e",
+    false,
+    "enoc"
+  );
+
+  // Valeria recibe a Enoc 💗
+  dibujarPersonaje(
+    485, 175,
+    "#e85b9b",
+    "#63344d",
+    false,
+    "valeria"
+  );
+
+  // Nombres de los personajes
+  ctx.fillStyle = "#57354a";
+  ctx.font = "bold 13px monospace";
+  ctx.fillText("ENOC", 125, 165);
+  ctx.fillText("VALERIA", 480, 165);
+
+  // Mesa
+  ctx.fillStyle = "#8b5a45";
+  ctx.fillRect(100, 245, 440, 25);
+  ctx.fillRect(130, 270, 18, 70);
+  ctx.fillRect(490, 270, 18, 70);
+
+  // Vaso de café
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(225, 130, 65, 105);
+  ctx.fillStyle = "#2c754b";
+  ctx.fillRect(225, 130, 65, 14);
+  ctx.fillRect(235, 145, 45, 65);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(248, 155, 20, 20);
+  ctx.fillStyle = "#2c754b";
+  ctx.fillRect(253, 160, 10, 10);
+
+  // Tapa y popote
+  ctx.fillStyle = "#333333";
+  ctx.fillRect(235, 120, 45, 10);
+  ctx.fillRect(255, 95, 6, 25);
+
+  // Cake Pop
+  ctx.fillStyle = "#75452f";
+  ctx.fillRect(375, 170, 55, 55);
+  ctx.fillStyle = "#ed9cba";
+  ctx.fillRect(365, 155, 75, 35);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(380, 160, 8, 5);
+  ctx.fillRect(400, 170, 8, 5);
+
+  // Palito
+  ctx.fillStyle = "#e6d4ad";
+  ctx.fillRect(398, 220, 7, 45);
+
+  // Texto
+  ctx.fillStyle = "#57354a";
+  ctx.font = "bold 22px monospace";
+  ctx.fillText("UN DETALLE PARA TI ❤️", 145, 65);
+
+  document.getElementById("message").innerHTML = `
+    <h2>Por fin juntos 🥰</h2>
+
+    <p>Enoc llegó al trabajo de Valeria
+    con su café y su Cake Pop.</p>
+
+    <p>Después de un día de trabajo,
+    por fin podían pasar un rato juntos.</p>
+
+    <p>Y entonces decidieron regresar
+    a Tijuana en el trolley. 🚋</p>
+
+    <h2>Esta vez, el viaje era juntos. ❤️</h2>
+
+    <button onclick="viajeTijuana()">
+      Viajar juntos 🚋
+    </button>
+  `;
+}
+
+
+
+function viajeTijuana() {
+  finished = true;
+
+  // Interior del trolley
+  ctx.fillStyle = "#263746";
+  ctx.fillRect(0, 0, 640, 360);
+
+  // Ventanas
+  ctx.fillStyle = "#9bd9e8";
+  ctx.fillRect(25, 55, 175, 115);
+  ctx.fillRect(230, 55, 175, 115);
+  ctx.fillRect(435, 55, 175, 115);
+
+  // Paisaje de Tijuana al fondo
+  ctx.fillStyle = "#668b9c";
+  ctx.fillRect(45, 110, 35, 60);
+  ctx.fillRect(95, 85, 40, 85);
+  ctx.fillRect(150, 125, 30, 45);
+  ctx.fillRect(260, 105, 45, 65);
+  ctx.fillRect(325, 90, 35, 80);
+  ctx.fillRect(465, 115, 40, 55);
+  ctx.fillRect(535, 95, 45, 75);
+
+  // Marcos de ventanas
+  ctx.fillStyle = "#d5dce0";
+  ctx.fillRect(20, 50, 10, 125);
+  ctx.fillRect(205, 50, 10, 125);
+  ctx.fillRect(225, 50, 10, 125);
+  ctx.fillRect(410, 50, 10, 125);
+  ctx.fillRect(430, 50, 10, 125);
+  ctx.fillRect(610, 50, 10, 125);
+
+  // Piso y asientos
+  ctx.fillStyle = "#59616a";
+  ctx.fillRect(0, 180, 640, 180);
+
+  ctx.fillStyle = "#254f78";
+  ctx.fillRect(80, 215, 180, 45);
+  ctx.fillRect(380, 215, 180, 45);
+
+  // Enoc y Valeria juntos
+  dibujarPersonaje(245, 185, "#3568a0", "#3b253e");
+  dibujarPersonaje(325, 185, "#e85b9b", "#63344d", false, "valeria");
+
+  // Corazones
+  ctx.font = "30px Arial";
+  ctx.fillText("❤️", 290, 155);
+  ctx.fillText("💕", 345, 175);
+
+  // Letrero
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(220, 15, 200, 28);
+  ctx.fillStyle = "#173c64";
+  ctx.font = "bold 15px monospace";
+  ctx.fillText("RUMBO A TIJUANA", 235, 34);
+
+  document.getElementById("message").innerHTML = `
+    <h2>Una hora que se sintió como minutos 🚋❤️</h2>
+
+    <p>Esta vez regresaban juntos a Tijuana.</p>
+
+    <p>Durante el camino no dejaron de platicar
+    y reír. Las conversaciones y las sonrisas
+    hicieron que el tiempo pasara volando.</p>
+
+    <h2>El tiempo voló porque estaba contigo. 💗</h2>
+
+    <button onclick="nuevoCapitulo()">
+      Continuar nuestra historia 💕
+    </button>
+  `;
+
+  document.getElementById("next").style.display = "none";
+}
+
+
+
+
+function nuevoCapitulo() {
+  finished = true;
+
+  // Fondo romántico
+  ctx.fillStyle = "#302448";
+  ctx.fillRect(0, 0, 640, 360);
+
+  // Cielo rosado
+  ctx.fillStyle = "#56365e";
+  ctx.fillRect(0, 0, 640, 220);
+
+  // Estrellas
+  for (let i = 0; i < 45; i++) {
+    let x = (i * 97) % 640;
+    let y = (i * 53) % 200;
+
+    ctx.fillStyle = "#fff0c2";
+    ctx.fillRect(x, y, 3, 3);
+  }
+
+  // Luna
+  ctx.fillStyle = "#ffe6a6";
+  ctx.fillRect(490, 40, 65, 65);
+  ctx.fillStyle = "#56365e";
+  ctx.fillRect(510, 25, 60, 60);
+
+  // Suelo
+  ctx.fillStyle = "#5baf83";
+  ctx.fillRect(0, 270, 640, 90);
+
+  // Enoc y Valeria juntos
+  dibujarPersonaje(255, 205, "#3568a0", "#3b253e");
+  dibujarPersonaje(325, 205, "#e85b9b", "#63344d", false, "valeria");
+
+  // Corazones
+  ctx.font = "35px Arial";
+  ctx.fillText("❤️", 295, 190);
+  ctx.fillText("💕", 355, 220);
+
+  // Fecha
+  ctx.fillStyle = "#ffb4d5";
+  ctx.font = "bold 24px monospace";
+  ctx.fillText("12 DE DICIEMBRE DE 2025", 125, 55);
+
+  document.getElementById("message").innerHTML = `
+    <div style="animation:entradaRecuerdo 1s ease;">
+      <h2>El día que comenzó oficialmente nuestra historia ❤️</h2>
+
+      <p>Estábamos acostados en casa de tu tía
+      cuando decidiste adelantarte y hacerme una pregunta...</p>
+
+      <h2>Valeria: ¿Quieres que seamos novios? 💗</h2>
+
+      <p>Me tomaste por sorpresa. Sentí felicidad,
+      nervios y emoción, pero mi respuesta fue sí.</p>
+
+      <h2>Y así comenzó oficialmente nuestra historia. 🥹</h2>
+
+      <button onclick="cartaFinal()">
+        Tengo algo que decirte... 💌
+      </button>
+    </div>
+  `;
+
+  document.getElementById("next").style.display = "none";
+}
+
+
+
+
+function cartaFinal() {
+  const mensaje = `
+Mi amor, ha pasado un año desde aquel
+12 de diciembre en que comenzamos esta
+historia juntos.
+
+Ha sido un año lleno de recuerdos,
+sonrisas, momentos bonitos y experiencias
+que siempre llevaré en mi corazón.
+
+Sé que no todo ha sido perfecto.
+Hemos tenido altas y bajas, momentos
+felices y otros en los que nos hemos
+enojado o no hemos podido entendernos.
+
+Pero, a pesar de todo lo que hemos vivido,
+hay algo que sigue siendo igual:
+lo mucho que te quiero.
+
+No quiero que nuestra historia sea perfecta;
+quiero que sea nuestra. Que sigamos aprendiendo,
+creciendo y encontrando motivos para elegirnos
+cada día.
+
+Quiero seguir creando recuerdos contigo,
+compartir más risas, abrazos, besos
+y muchísimos momentos que todavía nos esperan.
+
+Gracias por llegar a mi vida,
+por aquel mensaje y por cada momento
+que hemos compartido.
+
+¡Feliz aniversario, mi amor! ❤️
+
+Espero de corazón que este sea solamente
+el primero de muchísimos años juntos.
+
+Te amo muchísimo, Valeria.
+`;
+
+  document.getElementById("message").innerHTML = `
+    <div id="sobreInicio" style="animation:sobreEntrada 1s ease;">
+      <div class="sobre">💌</div>
+      <h2>Una carta para ti, Valeria</h2>
+      <p>Hay algo que quiero decirte...</p>
+      <button onclick="abrirCarta()">Abrir mi carta ❤️</button>
+    </div>
+  `;
+
+  document.getElementById("next").style.display = "none";
+
+  window.mensajeAmor = mensaje;
+}
+
+function abrirCarta() {
+  document.getElementById("message").innerHTML = `
+    <div class="carta">
+      <h2 style="text-align:center;">Para mi amor, Valeria ❤️</h2>
+      <p id="textoCarta" style="white-space:pre-line;"></p>
+      <button id="botonSorpresa"
+        onclick="sorpresaFinal()"
+        style="display:none;">
+        Abrir mi última sorpresa 🎁
+      </button>
+    </div>
+  `;
+
+  let i = 0;
+
+  function escribir() {
+    if (i < window.mensajeAmor.length) {
+      document.getElementById("textoCarta").textContent +=
+        window.mensajeAmor.charAt(i);
+
+      i++;
+      setTimeout(escribir, 35);
+    } else {
+      document.getElementById("botonSorpresa").style.display =
+        "block";
+    }
+  }
+
+  escribir();
+}
+
+
+
+
+function sorpresaFinal() {
+  document.getElementById("message").innerHTML = `
+    <div style="padding:15px; animation:aparecer 1.5s ease;">
+
+      <div class="festejo">✨🎆✨</div>
+
+      <h1 style="font-size:55px;">❤️</h1>
+
+      <h2>Y recuerda algo...</h2>
+
+      <h1 style="
+        color:#ff77b7;
+        font-size:32px;
+        text-shadow:0 0 12px #ff1493;
+        animation:latido 1s infinite;
+      ">
+        MI TORTILLITA DE HARINA
+      </h1>
+
+      <div class="festejo">🥹💗🥹</div>
+
+      <p>Te amo muchísimo, Valeria.</p>
+
+      <p>Por nuestro primer año y por todos
+      los que todavía nos esperan.</p>
+
+      <h2>12 • 12 • 2026 ❤️</h2>
+
+      <p>Con todo mi amor, Enoc. ❤️</p>
+    </div>
+  `;
+
+  document.getElementById("next").style.display = "none";
+
+lanzarCorazones();
+lanzarFuegosArtificiales();
+}
+
+
+function lanzarCorazones() {
+  const corazones = ["❤️", "💕", "💗", "💖", "💘"];
+
+  for (let i = 0; i < 25; i++) {
+    const corazon = document.createElement("div");
+
+    corazon.textContent =
+      corazones[Math.floor(Math.random() * corazones.length)];
+
+    corazon.style.position = "fixed";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.top = "-40px";
+    corazon.style.fontSize = (20 + Math.random() * 25) + "px";
+    corazon.style.zIndex = "9999";
+    corazon.style.pointerEvents = "none";
+    corazon.style.animation = "caer 4s linear forwards";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => corazon.remove(), 4000);
+  }
+}
+
+function lanzarFuegosArtificiales() {
+  const simbolos = ["✦", "✧", "✨", "•"];
+  const colores = ["#ffb4d5", "#ffe59a", "#ffffff", "#ff77b7"];
+
+  for (let explosion = 0; explosion < 8; explosion++) {
+    setTimeout(() => {
+      const centroX = 10 + Math.random() * 80;
+      const centroY = 15 + Math.random() * 55;
+
+      for (let i = 0; i < 18; i++) {
+        const chispa = document.createElement("div");
+        const angulo = (Math.PI * 2 * i) / 18;
+        const distancia = 50 + Math.random() * 100;
+
+        chispa.textContent =
+          simbolos[Math.floor(Math.random() * simbolos.length)];
+
+        chispa.style.position = "fixed";
+        chispa.style.left = centroX + "vw";
+        chispa.style.top = centroY + "vh";
+        chispa.style.color =
+          colores[Math.floor(Math.random() * colores.length)];
+
+        chispa.style.fontSize = (14 + Math.random() * 18) + "px";
+        chispa.style.pointerEvents = "none";
+        chispa.style.zIndex = "10000";
+
+        chispa.style.setProperty(
+          "--dx",
+          Math.cos(angulo) * distancia + "px"
+        );
+
+        chispa.style.setProperty(
+          "--dy",
+          Math.sin(angulo) * distancia + "px"
+        );
+
+        chispa.style.animation = "chispa 1.3s ease-out forwards";
+
+        document.body.appendChild(chispa);
+
+        setTimeout(() => chispa.remove(), 1400);
+      }
+    }, explosion * 450);
+  }
+}
+
+
+
+
+
+function respuesta() {
+  document.getElementById("message").innerHTML = `
+    <div class="floresCumple">🌹💐🌹</div>
+
+    <div class="textoCumple">
+      <h2>Un cumpleaños inolvidable ❤️</h2>
+
+      <p>
+      Nunca imaginé que alguien me regalaría flores.
+      Siempre pensé que las únicas que recibiría
+      serían las de mi funeral.
+      </p>
+
+      <p>
+      Pero llegaste tú, Valeria, y cambiaste
+      algo que nunca pensé que cambiaría.
+      </p>
+
+      <p>
+      Aquel día no solamente me regalaste flores.
+      Me hiciste sentir especial, querido
+      y me diste uno de los recuerdos más bonitos
+      de mi vida.
+      </p>
+
+      <h2>Gracias por ese cumpleaños. ❤️</h2>
+
+      <button onclick="continuarHistoria()">
+        Guardar este recuerdo 💕
+      </button>
+    </div>
+  `;
+}
+
+
+
+function continuarHistoria() {
+   
+  document.getElementById("message").innerHTML = `
+    <div style="font-size:50px">🏡❤️🎬</div>
+    <h2>Mi lugar favorito</h2>
+    <p>Oye, Valeria...</p>
+    <p>
+      Yo sé que no hemos salido muy seguido,
+      pero las pocas veces que hemos salido
+      me la paso muy bien contigo.
+    </p>
+    <p>
+      Incluso estando en casa, viendo películas,
+      platicando o simplemente conviviendo,
+      esos momentos son muy especiales para mí.
+    </p>
+    <p>
+      Porque no importa tanto el lugar,
+      sino tenerte a mi lado.
+    </p>
+    <h2>A veces, mi plan favorito es estar contigo. ❤️</h2>
+    <button onclick="escenaTrolley()">
+      Viajar al pasado 🚋❤️
+    </button>
+  `;
+}
+
+
+
+
+
+document.addEventListener("keydown",e=>{
+  keys[e.key]=true;
+});
+document.addEventListener("keyup",e=>{
+  keys[e.key]=false;
+});
+
+function control(id,key){
+  const b=document.getElementById(id);
+  b.addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    keys[key]=true;
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(event=>{
+    b.addEventListener(event,()=>keys[key]=false);
+  });
+}
+
+control("left","ArrowLeft");
+control("right","ArrowRight");
+control("up","ArrowUp");
+control("down","ArrowDown");
+
+draw();
+</script>
+</body>
+</html>
+
